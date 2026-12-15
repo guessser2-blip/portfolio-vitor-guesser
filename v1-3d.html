@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<script>document.documentElement.classList.add("js")</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lucelmar · Comércio de Hortifrúti e Transportes em Geral</title>
+<meta name="description" content="Lucelmar Transportes & Hortifrútis, Indaial/SC. Hortifrúti de qualidade e transporte de cargas em geral com frota de mais de 70 veículos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Lucelmar · "Feira Verde": vitrine de estúdio (padrão v4) com hortifrúti e caminhão em 3D (three.js).
+   Paleta do cliente medida no site: verde #338930 / #41932f / #61a92d, laranja #eb661b, magenta #cc3366.
+   A base é o verde da marca em tons escuros; o laranja é o único destaque. */
+:root{
+  --bg:#08170a; --bg-2:#0c1f0e; --bg-3:#102712; --surf:#143117; --surf-2:#1a3f1d;
+  --green:#338930; --green-2:#61a92d; --orange:#eb661b; --mag:#cc3366;
+  --ink:#f1f3ea; --soft:#b9cbb3; --soft-2:#8ea889; --mute:#6c8a67;
+  --hair:rgba(241,243,234,.10); --hair-2:rgba(241,243,234,.18);
+  --display:"Gabarito",sans-serif; --ui:"Manrope",sans-serif;
+  --r:28px; --pad:clamp(20px,4vw,64px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{background:var(--bg);color:var(--ink);font-family:var(--ui);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.js .a-in{visibility:hidden}
+
+.panel{position:relative;margin:14px;border-radius:var(--r);overflow:hidden;background:linear-gradient(180deg,var(--bg-3),var(--bg-2));border:1px solid var(--hair)}
+.inner{width:min(1280px,100%);margin:0 auto;padding:0 var(--pad)}
+.btn{display:inline-flex;align-items:center;gap:12px;height:54px;padding:0 8px 0 24px;border-radius:999px;font-weight:700;font-size:15px;white-space:nowrap;transition:border-color .3s}
+.btn .ar{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--bg-2);color:var(--orange)}
+.btn .ar svg{width:18px;height:18px}
+.btn-or{background:var(--orange);color:#fff}
+.btn-line{border:1px solid var(--hair-2);padding:0 24px}
+.btn-line:hover{border-color:var(--soft)}
+.pill{display:inline-flex;align-items:center;height:30px;padding:0 14px;border-radius:999px;border:1px solid var(--hair-2);font-size:12px;font-weight:700;color:var(--soft);background:rgba(8,23,10,.5)}
+.pill.on{background:var(--green);border-color:var(--green);color:#fff}
+.kicker{font-size:12px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--green-2)}
+.h2{font-family:var(--display);font-weight:700;font-size:clamp(34px,4.6vw,66px);line-height:1;letter-spacing:-.035em}
+.h2 .soft{color:var(--soft-2)}
+.h2 .or{color:var(--orange)}
+svg.i{width:18px;height:18px;flex:none}
+
+/* ---------- TOPO ---------- */
+.hero{min-height:min(100svh,960px);display:flex;flex-direction:column;
+  background:radial-gradient(55% 65% at 72% 45%,rgba(97,169,45,.28),transparent 70%),linear-gradient(180deg,var(--bg-3),var(--bg-2))}
+.hero>.inner{display:flex;flex-direction:column;flex:1}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:24px;height:88px;position:relative;z-index:3}
+.logo{display:flex;align-items:center;gap:12px}
+.logo .mark{width:40px;height:40px;border-radius:12px;background:var(--orange);display:grid;place-items:center}
+.logo .mark svg{width:24px;height:24px}
+.logo b{display:block;font-family:var(--display);font-weight:800;font-size:22px;letter-spacing:-.02em;line-height:1}
+.logo small{display:block;font-size:11px;font-weight:700;color:var(--green-2);letter-spacing:.04em;margin-top:2px}
+.links{display:flex;align-items:center;gap:26px;font-size:14px;font-weight:600;color:var(--soft)}
+.links a:not(.btn):hover{color:var(--ink)}
+.links .btn{height:40px;padding:0 18px;font-size:13px}
+.hero-grid{flex:1;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;position:relative}
+.hero-copy{position:relative;z-index:2;padding:30px 0 56px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+h1{margin-top:26px;font-family:var(--display);font-weight:800;font-size:clamp(42px,5.6vw,90px);line-height:.95;letter-spacing:-.045em}
+h1 .or{color:var(--orange)}
+h1 .soft{color:var(--soft-2);font-weight:600}
+.lead{margin-top:24px;max-width:34ch;font-size:clamp(17px,1.35vw,20px);line-height:1.45;font-weight:600;color:var(--soft)}
+.ctas{margin-top:32px;display:flex;gap:12px;flex-wrap:wrap}
+.stage{position:absolute;top:0;bottom:0;right:calc(var(--pad)*-1);left:46%;z-index:1}
+.stage canvas,.shot canvas,.truck canvas{width:100%;height:100%;display:block}
+.facts{position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,auto);justify-content:start;gap:clamp(24px,4vw,60px);padding:26px 0 32px;border-top:1px solid var(--hair)}
+.fact small{display:block;font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--soft-2)}
+.fact strong{display:block;margin-top:6px;font-family:var(--display);font-weight:700;font-size:clamp(17px,1.4vw,21px);letter-spacing:-.01em}
+.fact a:hover{color:var(--orange)}
+
+/* faixa */
+.strip{display:flex;overflow:hidden;white-space:nowrap;padding:26px 0}
+.strip-row{display:flex;width:max-content;gap:48px;font-family:var(--display);font-weight:700;font-size:clamp(22px,2.6vw,38px);letter-spacing:-.02em;color:var(--soft);animation:marq 30s linear infinite}
+.strip-row span{display:inline-flex;align-items:center;gap:48px}
+.strip-row span::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--orange)}
+@keyframes marq{to{transform:translateX(-50%)}}
+.gs .strip-row{animation:none}
+
+/* ---------- PRODUTOS (vitrine) ---------- */
+.sec{padding:clamp(72px,9vw,128px) 0}
+.sec-head{text-align:center;max-width:760px;margin:0 auto}
+.sec-head .h2{margin-top:14px}
+.sec-head p{margin:20px auto 0;max-width:56ch;font-size:16px;line-height:1.65;color:var(--soft)}
+.cat{margin-top:clamp(44px,5vw,70px);display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.item{display:flex;flex-direction:column}
+.shot{position:relative;aspect-ratio:4/5;border-radius:22px;overflow:hidden;border:1px solid var(--hair);
+  background:radial-gradient(80% 60% at 50% 40%,#24521f,transparent 75%),linear-gradient(180deg,#1a3f1d,#0f2711)}
+.shot canvas{position:absolute;inset:0}
+.shot .n{position:absolute;z-index:2;top:16px;left:18px;font-family:var(--display);font-weight:700;font-size:13px;color:var(--soft)}
+.item h3{margin-top:18px;font-family:var(--display);font-weight:700;font-size:clamp(20px,1.7vw,24px);letter-spacing:-.02em}
+.item p{margin-top:8px;font-size:14px;line-height:1.6;color:var(--soft)}
+.item .more{margin-top:14px;display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:800;color:var(--orange)}
+.item .more svg{width:15px;height:15px;transition:transform .3s}
+.item:hover .more svg{transform:translate(3px,-3px)}
+.cat-foot{margin-top:40px;display:flex;justify-content:center}
+
+/* ---------- TRANSPORTE ---------- */
+.trans{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4vw,64px);align-items:center}
+.trans .h2{margin-top:14px}
+.trans p{margin-top:20px;font-size:16px;line-height:1.7;color:var(--soft);max-width:52ch}
+.trans p+p{margin-top:12px}
+.claim{margin-top:26px;display:grid;gap:10px}
+.claim div{display:flex;align-items:center;gap:12px;font-size:13px;font-weight:800;letter-spacing:.06em;color:var(--ink)}
+.claim div i{width:8px;height:8px;border-radius:50%;background:var(--orange);flex:none}
+.truck{position:relative;aspect-ratio:5/4;border-radius:24px;overflow:hidden;border:1px solid var(--hair);
+  background:radial-gradient(70% 60% at 50% 45%,#24521f,transparent 75%),linear-gradient(180deg,#1a3f1d,#0c1f0e)}
+.truck canvas{position:absolute;inset:0}
+.big{position:absolute;z-index:2;left:22px;top:18px}
+.big b{display:block;font-family:var(--display);font-weight:800;font-size:clamp(46px,5vw,76px);line-height:.9;letter-spacing:-.04em;color:var(--orange)}
+.big span{display:block;margin-top:6px;font-size:13px;font-weight:700;color:var(--soft)}
+
+/* ---------- ÁREA DE ATUAÇÃO ---------- */
+.area{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(28px,4vw,64px);align-items:start}
+.area p{margin-top:20px;font-size:16px;line-height:1.7;color:var(--soft)}
+.cargo h3{font-size:12px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--soft-2)}
+.cargo ul{list-style:none;margin-top:16px;border-top:1px solid var(--hair-2)}
+.cargo li{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 4px;border-bottom:1px solid var(--hair-2);font-family:var(--display);font-weight:700;font-size:clamp(22px,2.4vw,34px);letter-spacing:-.02em}
+.cargo li small{font-family:var(--ui);font-size:13px;font-weight:700;color:var(--soft-2)}
+.cargo li:hover{color:var(--orange)}
+.doubt{margin-top:30px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:22px 24px;border-radius:20px;background:var(--surf);border:1px solid var(--hair)}
+.doubt b{font-family:var(--display);font-weight:700;font-size:22px}
+
+/* ---------- NOVIDADES ---------- */
+.posts{margin-top:clamp(44px,5vw,70px);display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.post{display:flex;flex-direction:column;justify-content:space-between;min-height:250px;padding:26px;border-radius:22px;border:1px solid var(--hair);background:linear-gradient(160deg,var(--surf-2),var(--surf) 60%,var(--bg-2));transition:border-color .3s}
+.post:hover{border-color:var(--green-2)}
+.post time{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--green-2)}
+.post h3{margin-top:16px;font-family:var(--display);font-weight:700;font-size:clamp(21px,1.8vw,26px);line-height:1.1;letter-spacing:-.02em}
+.post p{margin-top:12px;font-size:14px;line-height:1.6;color:var(--soft)}
+.post .more{margin-top:20px;font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--orange)}
+
+/* ---------- CONTATO / RODAPÉ ---------- */
+.contact{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(28px,4vw,64px);align-items:end}
+.contact .h2{font-size:clamp(44px,7vw,112px)}
+.cards{display:grid;gap:10px}
+.ccard{display:flex;align-items:center;gap:16px;padding:18px 20px;border-radius:18px;background:var(--surf);border:1px solid var(--hair);transition:border-color .3s}
+.ccard:hover{border-color:var(--orange)}
+.ccard .ic{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--bg-2);color:var(--orange);flex:none}
+.ccard small{display:block;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--soft-2)}
+.ccard b{display:block;margin-top:3px;font-size:16px;font-weight:700}
+.foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;padding:30px 0;margin-top:clamp(50px,6vw,80px);border-top:1px solid var(--hair);font-size:13px;color:var(--soft-2);font-weight:600}
+.foot nav{display:flex;flex-wrap:wrap;gap:20px}
+.foot nav a:hover{color:var(--ink)}
+
+@media (max-width:1080px){
+  .links a:not(.btn){display:none}
+  .hero-grid{grid-template-columns:1fr}
+  .stage{position:relative;inset:auto;height:clamp(340px,58vw,520px);margin:0 calc(var(--pad)*-1);order:-1}
+  .hero-copy{padding-top:0}
+  .facts{grid-template-columns:repeat(2,auto)}
+  .cat{grid-template-columns:1fr 1fr}
+  .trans,.area,.contact{grid-template-columns:1fr}
+  .posts{grid-template-columns:1fr 1fr}
+  .posts .post:last-child{grid-column:1/-1}
+}
+@media (max-width:640px){
+  :root{--r:22px}
+  .panel{margin:8px}
+  .nav{height:72px}
+  .links{display:none}
+  .stage{height:330px}
+  .ctas .btn{width:100%;justify-content:space-between}
+  .ctas .btn-line{justify-content:center}
+  .facts{grid-template-columns:1fr 1fr;gap:18px}
+  .cat{grid-template-columns:1fr 1fr;gap:12px}
+  .item p{display:none}
+  .posts{grid-template-columns:1fr}
+  .cargo li small{display:none}
+  .truck{aspect-ratio:1/1}
+  .big b{font-size:44px}
+}
+@media (prefers-reduced-motion:reduce){.strip-row{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<main id="topo">
+<!-- ===== TOPO ===== -->
+<div class="panel hero">
+  <div class="inner">
+    <header class="nav a-in">
+      <a href="#topo" class="logo" aria-label="Lucelmar Transportes & Hortifrútis">
+        <!-- Troque pelo logo oficial em versão para fundo escuro quando tiver o arquivo -->
+        <span class="mark"><svg viewBox="0 0 24 24" fill="none"><path d="M12 7c-4-2-8 1-7 6 .8 4 3.5 7 7 7s6.2-3 7-7c1-5-3-8-7-6z" fill="#fff"/><path d="M12 7c0-2.2 1.3-4 3.6-4.6C15.4 4.8 14.2 6.5 12 7z" fill="#61a92d"/></svg></span>
+        <span><b>Lucelmar</b><small>Transportes &amp; Hortifrútis</small></span>
+      </a>
+      <nav class="links">
+        <a href="#produtos">Produtos</a>
+        <a href="#transporte">Transporte</a>
+        <a href="#atuacao">Área de Atuação</a>
+        <a href="#novidades">Blog</a>
+        <a href="https://wa.me/5547999659972" class="btn btn-or" target="_blank" rel="noopener">(47) 99965-9972</a>
+      </nav>
+    </header>
+
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <div class="chips">
+          <span class="pill on a-in">Hortifrútis</span>
+          <span class="pill a-in">Transportes em Geral</span>
+          <span class="pill a-in">Indaial · SC</span>
+        </div>
+        <h1 id="h1">Comércio de <span class="or">Hortifrúti</span><br><span class="soft">e Transportes</span><br>em Geral</h1>
+        <p class="lead a-in">Uma alimentação de qualidade e rica em saúde para nosso consumidor sempre será nossa meta.</p>
+        <div class="ctas">
+          <a href="#produtos" class="btn btn-or a-in">Nossos Produtos <span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+          <a href="#transporte" class="btn btn-line a-in">Nossos Serviços de Transportes</a>
+        </div>
+      </div>
+      <div class="stage" aria-hidden="true"><canvas id="c-hero"></canvas></div>
+    </div>
+
+    <div class="facts">
+      <div class="fact a-in"><small>Frota</small><strong>Mais de 70 veículos</strong></div>
+      <div class="fact a-in"><small>Atuação</small><strong>Todo território nacional</strong></div>
+      <div class="fact a-in"><small>Telefone</small><strong><a href="tel:+554733342187">(47) 3334-2187</a></strong></div>
+      <div class="fact a-in"><small>Sede</small><strong>Indaial, SC</strong></div>
+    </div>
+  </div>
+</div>
+
+<div class="strip" aria-hidden="true"><div class="strip-row">
+  <span>Hortifrútis</span><span>Mercadorias em Geral</span><span>Cargas a Granel</span><span>Cargas Líquidas</span><span>Cargas Secas</span>
+  <span>Hortifrútis</span><span>Mercadorias em Geral</span><span>Cargas a Granel</span><span>Cargas Líquidas</span><span>Cargas Secas</span>
+</div></div>
+
+<!-- ===== PRODUTOS ===== -->
+<section class="panel sec" id="produtos">
+  <div class="inner">
+    <div class="sec-head">
+      <div class="kicker">Hortifrúti</div>
+      <h2 class="h2">Nossos <span class="or">Produtos</span></h2>
+      <p class="rise">Uma alimentação de qualidade e rica em saúde para nosso consumidor sempre será nossa meta.</p>
+    </div>
+    <div class="cat">
+      <article class="item">
+        <div class="shot"><canvas data-obj="abacate"></canvas><span class="n">01</span></div>
+        <h3>Abacate</h3>
+        <p>O abacate é rico em benefícios para a saúde, possui vitaminas C, E e K e minerais como potássio e…</p>
+        <a class="more" href="https://www.lucelmar.com.br/produtos/" target="_blank" rel="noopener">Veja mais <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+      </article>
+      <article class="item">
+        <div class="shot"><canvas data-obj="abacaxi"></canvas><span class="n">02</span></div>
+        <h3>Abacaxi Pérola</h3>
+        <p>Polpa de coloração amarelo pálida e irresistível sabor marcado e doce, o Abacaxi Pérola fortalece o organismo, combate gripes e…</p>
+        <a class="more" href="https://www.lucelmar.com.br/produtos/" target="_blank" rel="noopener">Veja mais <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+      </article>
+      <article class="item">
+        <div class="shot"><canvas data-obj="abobora"></canvas><span class="n">03</span></div>
+        <h3>Abóbora Cabotiá</h3>
+        <p>Rica em antioxidantes, a Abóbora Cabotiá contribui para o bem da saúde dos olhos e da pele.</p>
+        <a class="more" href="https://www.lucelmar.com.br/produtos/" target="_blank" rel="noopener">Veja mais <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+      </article>
+      <article class="item">
+        <div class="shot"><canvas data-obj="acerola"></canvas><span class="n">04</span></div>
+        <h3>Acerola</h3>
+        <p>Possui origem nas Antilhas, América Central e norte da América do Sul. A Acerola é muito conhecida por fortalecer a…</p>
+        <a class="more" href="https://www.lucelmar.com.br/produtos/" target="_blank" rel="noopener">Veja mais <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+      </article>
+    </div>
+    <div class="cat-foot"><a href="https://www.lucelmar.com.br/produtos/" class="btn btn-line" target="_blank" rel="noopener">Ver todos os produtos</a></div>
+  </div>
+</section>
+
+<!-- ===== TRANSPORTE ===== -->
+<section class="panel sec" id="transporte">
+  <div class="inner trans">
+    <div>
+      <div class="kicker">Inovando sempre para melhor lhe atender!</div>
+      <h2 class="h2">Transporte de<br><span class="or">Cargas em Geral</span></h2>
+      <p class="rise">Contando com uma frota atualizada com mais de 70 veículos, e sendo especialista no transporte, não só no segmento de hortifrútis, mas, também de cargas em geral, a Lucelmar facilita seu transporte com máxima segurança, economia e rapidez, através de nossos serviços prestados.</p>
+      <p class="rise">Buscamos sempre a satisfação total de nossos clientes, facilitando seu dia a dia.</p>
+      <div class="claim rise">
+        <div><i></i>SURPREENDA-SE COM O MELHOR TRANSPORTE PARA VOCÊ E SUA EMPRESA!</div>
+        <div><i></i>TRANSPORTE COM AGILIDADE, QUALIDADE E SEGURANÇA!</div>
+      </div>
+    </div>
+    <div class="truck rise">
+      <canvas data-obj="truck"></canvas>
+      <div class="big"><b class="tab">+<span id="frota" style="display:inline;font:inherit;color:inherit;margin:0">70</span></b><span>veículos na frota</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ÁREA DE ATUAÇÃO ===== -->
+<section class="panel sec" id="atuacao">
+  <div class="inner area">
+    <div>
+      <div class="kicker">Conheça</div>
+      <h2 class="h2" style="margin-top:14px">Área de<br><span class="soft">Atuação</span></h2>
+      <p class="rise">Atuamos em todo território nacional, prestando serviços de qualidade e eficácia, atendendo com profissionalismo e excelência nossos Clientes, sendo com transportes urgentes, fretes de mercadorias em geral, e, além disso, possuímos uma frota inovadora com mais de 70 veículos para o transporte de cargas de pequeno, médio e grande porte.</p>
+    </div>
+    <div class="cargo">
+      <h3>Produtos que transportamos</h3>
+      <ul>
+        <li><span>Hortifrútis</span><small>01</small></li>
+        <li><span>Mercadorias em Geral</span><small>02</small></li>
+        <li><span>Cargas a Granel</span><small>03</small></li>
+        <li><span>Cargas Líquidas</span><small>04</small></li>
+        <li><span>Cargas Secas</span><small>05</small></li>
+      </ul>
+      <div class="doubt rise"><b>Ainda ficou na dúvida?</b><a href="https://wa.me/5547999659972" class="btn btn-or" target="_blank" rel="noopener">Fale Conosco <span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== NOVIDADES ===== -->
+<section class="panel sec" id="novidades">
+  <div class="inner">
+    <div class="sec-head">
+      <div class="kicker">Blog</div>
+      <h2 class="h2">Últimas <span class="or">Novidades</span></h2>
+      <p class="rise">Fique por dentro de todas as novidades do mundo do Hortifrúti e do transporte</p>
+    </div>
+    <div class="posts">
+      <a class="post" href="https://www.lucelmar.com.br/blog/" target="_blank" rel="noopener"><div><time>19 de setembro de 2022</time><h3>Qual a relação da memória e a alimentação?</h3><p>O nosso cérebro é uma das partes mais complexas do nosso corpo, o funcionamento dessa…</p></div><span class="more">LEIA MAIS →</span></a>
+      <a class="post" href="https://www.lucelmar.com.br/blog/" target="_blank" rel="noopener"><div><time>19 de setembro de 2022</time><h3>Por que é tão importante se manter hidratado?</h3><p>O nosso corpo é composto por aproximadamente 70% de água. Já nosso cérebro possui em…</p></div><span class="more">LEIA MAIS →</span></a>
+      <a class="post" href="https://www.lucelmar.com.br/blog/" target="_blank" rel="noopener"><div><time>19 de setembro de 2022</time><h3>O que o humor tem a ver com a alimentação?</h3><p>Você sabia que consumir alimentos ricos em alguns tipos de vitaminas e aminoácidos, ajudam nosso…</p></div><span class="more">LEIA MAIS →</span></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ===== CONTATO ===== -->
+<footer class="inner" id="contato">
+  <div class="sec contact">
+    <div>
+      <div class="kicker">Nossos Contatos</div>
+      <h2 class="h2" style="margin-top:14px">Vamos<br><span class="or">conversar?</span></h2>
+    </div>
+    <div class="cards">
+      <a class="ccard" href="https://wa.me/5547999659972" target="_blank" rel="noopener"><span class="ic"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 21l2.1-5.2A8.5 8.5 0 1 1 21 11.5z"/></svg></span><span><small>WhatsApp</small><b>(47) 99965-9972</b></span></a>
+      <a class="ccard" href="tel:+554733342187"><span class="ic"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></span><span><small>Telefone</small><b>(47) 3334-2187</b></span></a>
+      <a class="ccard" href="mailto:contato@lucelmar.com.br"><span class="ic"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span><small>E-mail</small><b>contato@lucelmar.com.br</b></span></a>
+      <div class="ccard"><span class="ic"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></span><span><small>Endereço</small><b>Rua Melvin Jones, 3630 - Carijós - Indaial - SC, CEP: 89084-180.</b></span></div>
+    </div>
+  </div>
+  <div class="foot">
+    <span>Lucelmar · Comércio de Hortifrúti e Transportes em Geral</span>
+    <nav><a href="https://www.lucelmar.com.br/empresa/">Empresa</a><a href="#produtos">Produtos</a><a href="#atuacao">Área de Atuação</a><a href="https://www.lucelmar.com.br/frota/">Frota</a><a href="#novidades">Blog</a><a href="https://www.lucelmar.com.br/trabalhe-conosco/">Trabalhe conosco</a></nav>
+  </div>
+</footer>
+
+<script src="lib/three.js"></script>
+<script src="lib/gsap.min.js"></script>
+<script src="lib/ScrollTrigger.min.js"></script>
+<script src="lib/SplitText.min.js"></script>
+<script src="lib/lenis.min.js"></script>
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fine = matchMedia('(pointer: fine)').matches;
+const scroll = { hero: 0 };
+
+// ============================================================
+// ESTÚDIO 3D (mesmo motor da v4): cada canvas é uma foto de produto ao vivo
+// ============================================================
+const C = { bg: 0x0c1f0e, surf2: 0x1a3f1d, green: 0x338930, green2: 0x61a92d, orange: 0xeb661b, mag: 0xcc3366, ink: 0xf1f3ea };
+const mat = (color, o = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.5, metalness: 0.02, ...o });
+const shadowy = (o) => { o.castShadow = o.receiveShadow = true; return o; };
+function canvasTex(w, h, draw) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
+}
+// ruído com semente: mesmas frutas em toda visita
+function rng(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function pedestal(r = 1.1, h = 0.45) {
+  const pts = [[0, 0], [r * 0.82, 0], [r * 0.9, h * 0.08], [r, h * 0.85], [r * 1.03, h], [r * 0.93, h * 1.02], [0, h * 1.02]].map(([x, y]) => new THREE.Vector2(x, y));
+  return shadowy(new THREE.Mesh(new THREE.LatheGeometry(pts, 96), mat(C.surf2, { roughness: 0.65 })));
+}
+// casca com pontinhos (laranja, abacate, abóbora)
+const speckle = (base, dot, n, seed) => canvasTex(512, 256, (g, w, h) => {
+  g.fillStyle = base; g.fillRect(0, 0, w, h); const r = rng(seed); g.fillStyle = dot;
+  for (let i = 0; i < n; i++) { g.globalAlpha = 0.15 + r() * 0.35; g.beginPath(); g.arc(r() * w, r() * h, 0.6 + r() * 2.2, 0, 7); g.fill(); }
+});
+
+function studio(canvas, build, { cam = [0, 1.9, 7.8], look = [0, 1.0, 0], fov = 28 } = {}) {
+  const r = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  r.setPixelRatio(Math.min(devicePixelRatio, 1.75));
+  r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.1;
+  r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFShadowMap;
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(fov, 1, 0.1, 100);
+  scene.add(new THREE.HemisphereLight(0xeef5e4, 0x061006, 0.9));
+  const key = new THREE.DirectionalLight(0xfff6e8, 3.2);
+  key.position.set(-3.5, 7, 4.5); key.castShadow = true;
+  key.shadow.mapSize.set(1024, 1024); key.shadow.radius = 6; key.shadow.blurSamples = 16; key.shadow.bias = -0.0004; key.shadow.normalBias = 0.02;
+  Object.assign(key.shadow.camera, { left: -5, right: 5, top: 5, bottom: -5, near: 1, far: 20 });
+  scene.add(key);
+  const rim = new THREE.DirectionalLight(0x8fd16a, 3.2); rim.position.set(4, 3.5, -5); scene.add(rim);
+  const acc = new THREE.PointLight(0xeb661b, 6, 9, 1.6); acc.position.set(3, 1.2, 2.5); scene.add(acc);
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.ShadowMaterial({ opacity: 0.5 }));
+  floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
+
+  const update = build(scene);
+  const ptr = { x: 0, y: 0, tx: 0, ty: 0 };
+  const host = canvas.parentElement;
+  if (fine) host.addEventListener('pointermove', (e) => {
+    const b = canvas.getBoundingClientRect();
+    ptr.tx = ((e.clientX - b.left) / b.width - 0.5) * 2; ptr.ty = ((e.clientY - b.top) / b.height - 0.5) * 2;
+  });
+  host.addEventListener('pointerleave', () => { ptr.tx = ptr.ty = 0; });
+  let w = 0, h = 0, visible = false, born = null;
+  const size = () => {
+    const nw = canvas.clientWidth, nh = canvas.clientHeight;
+    if (!nw || !nh || (nw === w && nh === h)) return; w = nw; h = nh;
+    r.setSize(w, h, false); camera.aspect = w / h;
+    const k = Math.max(1, 0.95 / camera.aspect);
+    camera.position.set(cam[0], look[1] + (cam[1] - look[1]) * k, cam[2] * k); camera.lookAt(...look);
+    camera.updateProjectionMatrix();
+  };
+  const frame = (sec) => {
+    size(); if (born === null) born = sec;
+    ptr.x += (ptr.tx - ptr.x) * 0.06; ptr.y += (ptr.ty - ptr.y) * 0.06;
+    update(sec, sec - born, ptr); r.render(scene, camera);
+  };
+  if (reduce) { const still = () => { born = 0; frame(99); }; requestAnimationFrame(still); addEventListener('resize', still); return; }
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, { rootMargin: '120px' }).observe(canvas);
+  const loop = (now) => { if (visible) frame(now / 1000); requestAnimationFrame(loop); };
+  requestAnimationFrame(loop);
+}
+// mola de forma fechada: 0 → 1 passando um pouco e voltando
+const spring = (k) => k <= 0 ? 0 : k >= 1 ? 1 : 1 - Math.cos(k * Math.PI * 2.5) * Math.exp(-k * 5);
+
+// ---------- peças de fruta ----------
+function orange(r = 0.32, seed = 1) {
+  return shadowy(new THREE.Mesh(new THREE.SphereGeometry(r, 48, 32), new THREE.MeshStandardMaterial({ map: speckle('#eb661b', '#9a3a08', 1600, seed), roughness: 0.55 })));
+}
+function apple(r = 0.3) {
+  const pts = []; for (let i = 0; i <= 24; i++) { const a = (i / 24) * Math.PI; const rr = Math.sin(a) * r * (1 + 0.12 * Math.sin(a * 2)); pts.push(new THREE.Vector2(Math.max(0.001, rr - (i === 0 || i === 24 ? 0 : 0)), -Math.cos(a) * r * 0.92 + (a < 0.35 ? 0.05 : 0))); }
+  const g = new THREE.Group();
+  g.add(shadowy(new THREE.Mesh(new THREE.LatheGeometry(pts, 48), mat(C.mag, { roughness: 0.32 }))));
+  const st = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.02, 0.14, 8), mat(0x5a3a1a)); st.position.y = r * 0.95; st.rotation.z = 0.25; g.add(st);
+  return g;
+}
+function leaf(len = 0.5, color = C.green2) {
+  const s = new THREE.Shape(); s.moveTo(0, 0); s.quadraticCurveTo(len * 0.35, len * 0.3, 0, len); s.quadraticCurveTo(-len * 0.35, len * 0.3, 0, 0);
+  const m = new THREE.Mesh(new THREE.ShapeGeometry(s, 16), mat(color, { side: THREE.DoubleSide, roughness: 0.45 }));
+  m.castShadow = true; return m;
+}
+function avocado(scale = 1) {
+  const pts = []; for (let i = 0; i <= 30; i++) { const t = i / 30; const y = -0.55 + t * 1.15; const rr = Math.sin(Math.PI * t) ** 0.8 * (0.42 - 0.14 * t); pts.push(new THREE.Vector2(Math.max(0.001, rr), y)); }
+  const m = shadowy(new THREE.Mesh(new THREE.LatheGeometry(pts, 64), new THREE.MeshStandardMaterial({ map: speckle('#3f7a2a', '#1b3b10', 2500, 7), roughness: 0.6 })));
+  m.scale.setScalar(scale); return m;
+}
+
+// ----- TOPO: caixa de feira (plástica, verde) que se enche de frutas -----
+function buildCrate(scene) {
+  const grp = new THREE.Group(); scene.add(grp);
+  grp.add(pedestal(1.75, 0.5));
+  const crate = new THREE.Group(); crate.position.y = 0.52; grp.add(crate);
+  const W = 2.5, D = 1.7, H = 0.85, T = 0.07;
+  const green = mat(C.green, { roughness: 0.42 });
+  const slats = (len, alongX) => {
+    const g = new THREE.Group();
+    for (let i = 0; i < 4; i++) {
+      const b = shadowy(new THREE.Mesh(new THREE.BoxGeometry(alongX ? len : T, 0.13, alongX ? T : len), green));
+      b.position.y = 0.08 + i * 0.22; g.add(b);
+    }
+    [-1, 1].forEach((s) => { const p = shadowy(new THREE.Mesh(new THREE.BoxGeometry(alongX ? 0.12 : T + 0.02, H, alongX ? T + 0.02 : 0.12), green)); p.position.set(alongX ? s * (len / 2 - 0.06) : 0, H / 2, alongX ? 0 : s * (len / 2 - 0.06)); g.add(p); });
+    return g;
+  };
+  const front = slats(W, true); front.position.z = D / 2; crate.add(front);
+  const back = slats(W, true); back.position.z = -D / 2; crate.add(back);
+  const left = slats(D, false); left.position.x = -W / 2; crate.add(left);
+  const right = slats(D, false); right.position.x = W / 2; crate.add(right);
+  const bottom = shadowy(new THREE.Mesh(new THREE.BoxGeometry(W, 0.06, D), mat(0x1f5a1d))); bottom.position.y = 0.03; crate.add(bottom);
+  // frutas: posições sorteadas com semente, empilhadas acima da borda
+  const r = rng(11), fruits = [];
+  const kinds = ['o', 'o', 'a', 'o', 'v', 'a', 'o', 'o', 'a', 'l', 'o', 'a', 'l', 'o'];
+  kinds.forEach((k, i) => {
+    let f;
+    if (k === 'o') f = orange(0.3 + r() * 0.05, i + 3);
+    else if (k === 'a') f = apple(0.28);
+    else if (k === 'l') f = shadowy(new THREE.Mesh(new THREE.SphereGeometry(0.22, 40, 28), new THREE.MeshStandardMaterial({ map: speckle('#61a92d', '#2f6b14', 900, i), roughness: 0.4 })));
+    else { f = avocado(0.75); f.rotation.z = 1.2; }
+    const col = i % 5, row = Math.floor(i / 5);
+    const to = new THREE.Vector3(-0.92 + col * 0.46 + (r() - 0.5) * 0.12, 0.62 + row * 0.24 + r() * 0.08, -0.45 + row * 0.42 + (r() - 0.5) * 0.15);
+    f.userData = { to, delay: 0.35 + i * 0.07, spin: (r() - 0.5) * 2 };
+    f.rotation.y = r() * 6; crate.add(f); fruits.push(f);
+  });
+  const lf = leaf(0.55); lf.position.set(1.05, 1.25, 0.2); lf.rotation.set(-0.9, 0.4, -0.6); crate.add(lf);
+  return (t, age, p) => {
+    crate.position.y = 0.52 + (1 - spring(Math.min(age / 0.9, 1))) * 0.6;
+    fruits.forEach((f) => {
+      const k = Math.min(Math.max((age - f.userData.delay) / 0.75, 0), 1);
+      const fall = (1 - k) ** 2 * 3.2, bounce = k < 1 ? Math.abs(Math.sin(k * Math.PI * 2)) * 0.12 * (1 - k) : 0;
+      f.position.set(f.userData.to.x, f.userData.to.y + fall + bounce, f.userData.to.z);
+      f.visible = age > f.userData.delay;
+      f.rotation.x = (1 - k) * f.userData.spin * 3;
+    });
+    grp.rotation.y = -0.5 + Math.sin(t * 0.4) * 0.08 + p.x * 0.25 + scroll.hero * 0.8;
+    grp.rotation.x = p.y * 0.04;
+  };
+}
+
+// ----- vitrine -----
+function buildAbacate(scene) {
+  const g = new THREE.Group(); scene.add(g); g.add(pedestal());
+  const a1 = avocado(1); a1.position.set(-0.25, 1.0, 0); a1.rotation.z = 0.15; g.add(a1);
+  const a2 = avocado(0.8); a2.position.set(0.55, 0.78, 0.25); a2.rotation.set(0.2, 0, -1.25); g.add(a2);
+  const l = leaf(0.7); l.position.set(-0.2, 1.55, 0); l.rotation.set(0.3, 0.6, -0.5); g.add(l);
+  return (t, age, p) => {
+    const s = spring(age / 0.9); a1.scale.setScalar(Math.max(0.001, s)); a2.scale.setScalar(Math.max(0.001, spring((age - 0.15) / 0.9) * 0.8));
+    l.rotation.z = -0.5 + Math.sin(t * 1.4) * 0.12;
+    g.rotation.y = Math.sin(t * 0.35) * 0.35 + p.x * 0.4;
+  };
+}
+function buildAbacaxi(scene) {
+  const g = new THREE.Group(); scene.add(g); g.add(pedestal());
+  const skin = canvasTex(512, 512, (c, w, h) => {
+    c.fillStyle = '#c98a1c'; c.fillRect(0, 0, w, h);
+    const s = 42; c.lineWidth = 5; c.strokeStyle = '#6b4310';
+    for (let y = -s; y < h + s; y += s) for (let x = -s; x < w + s; x += s) {
+      const ox = (Math.round(y / s) % 2) * s / 2; c.fillStyle = ((x + y) / s) % 3 ? '#e0a62a' : '#d0901e';
+      c.beginPath(); c.moveTo(x + ox, y - s / 2); c.lineTo(x + ox + s / 2, y); c.lineTo(x + ox, y + s / 2); c.lineTo(x + ox - s / 2, y); c.closePath(); c.fill(); c.stroke();
+      c.fillStyle = '#5a3a0c'; c.beginPath(); c.arc(x + ox, y, 3, 0, 7); c.fill();
+    }
+  });
+  skin.wrapS = skin.wrapT = THREE.RepeatWrapping; skin.repeat.set(3, 2);
+  const pts = []; for (let i = 0; i <= 30; i++) { const t = i / 30; pts.push(new THREE.Vector2(Math.max(0.001, Math.sin(Math.PI * t) ** 0.6 * 0.5), t * 1.3)); }
+  const body = shadowy(new THREE.Mesh(new THREE.LatheGeometry(pts, 64), new THREE.MeshStandardMaterial({ map: skin, roughness: 0.6 })));
+  body.position.y = 0.46; g.add(body);
+  const crown = new THREE.Group(); crown.position.y = 1.72; g.add(crown);
+  for (let i = 0; i < 18; i++) {   // folha dentro de um grupo: gira em volta, depois inclina para fora
+    const holder = new THREE.Group(); holder.rotation.y = i * 2.4;
+    const l = leaf(0.45 + (i % 4) * 0.13, i % 2 ? C.green2 : 0x2c6b22);
+    l.rotation.z = (i < 6 ? 0.15 : 0.35 + (i % 3) * 0.18); holder.add(l); crown.add(holder);
+  }
+  return (t, age, p) => {
+    const s = spring(age / 0.9); body.scale.set(1, Math.max(0.001, s), 1);
+    crown.position.y = 0.46 + 1.26 * s; crown.scale.setScalar(Math.max(0.001, spring((age - 0.35) / 0.8)));
+    crown.rotation.y = Math.sin(t * 0.8) * 0.08;
+    g.rotation.y = t * 0.25 + p.x * 0.4;
+  };
+}
+function buildAbobora(scene) {
+  const g = new THREE.Group(); scene.add(g); g.add(pedestal());
+  const geo = new THREE.SphereGeometry(0.72, 96, 64); const pos = geo.attributes.position, v = new THREE.Vector3();
+  for (let i = 0; i < pos.count; i++) {
+    v.fromBufferAttribute(pos, i); const th = Math.atan2(v.z, v.x);
+    const k = 1 + 0.07 * Math.cos(th * 10); v.x *= k; v.z *= k; v.y *= 0.68;
+    v.y -= Math.exp(-((v.x * v.x + v.z * v.z) * 14)) * 0.12 * Math.sign(v.y); pos.setXYZ(i, v.x, v.y, v.z);
+  }
+  geo.computeVertexNormals();
+  const p = shadowy(new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ map: speckle('#24461f', '#8fb06a', 1800, 5), roughness: 0.6 })));
+  p.position.y = 0.45 + 0.49; g.add(p);
+  const st = shadowy(new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.09, 0.26, 12), mat(0x6b5a2a, { roughness: 0.9 }))); st.position.y = 1.42; st.rotation.z = 0.2; g.add(st);
+  const half = orange(0.2, 9); half.material = mat(C.orange, { roughness: 0.6 }); half.position.set(0.75, 0.66, 0.55); g.add(half);
+  return (t, age, pt) => {
+    const s = spring(age / 0.9); p.scale.setScalar(Math.max(0.001, s)); st.scale.setScalar(Math.max(0.001, spring((age - 0.3) / 0.7)));
+    st.position.y = 0.45 + 0.97 * s; half.scale.setScalar(Math.max(0.001, spring((age - 0.45) / 0.7)));
+    g.rotation.y = -t * 0.2 + pt.x * 0.4;
+  };
+}
+function buildAcerola(scene) {
+  const g = new THREE.Group(); scene.add(g); g.add(pedestal());
+  const r = rng(4), berries = [];
+  for (let i = 0; i < 9; i++) {
+    const geo = new THREE.SphereGeometry(0.2, 40, 28); const pos = geo.attributes.position, v = new THREE.Vector3();
+    for (let j = 0; j < pos.count; j++) { v.fromBufferAttribute(pos, j); const th = Math.atan2(v.z, v.x); const k = 1 + 0.06 * Math.cos(th * 3); v.x *= k; v.z *= k; v.y *= 0.85; pos.setXYZ(j, v.x, v.y, v.z); }
+    geo.computeVertexNormals();
+    const b = shadowy(new THREE.Mesh(geo, mat(i % 3 ? 0xd2283a : C.mag, { roughness: 0.22 })));
+    const a = i * 2.39, rad = i ? 0.25 + (i % 3) * 0.13 : 0;
+    b.userData.to = new THREE.Vector3(Math.cos(a) * rad, 0.62 + (i > 5 ? 0.3 : 0) + r() * 0.05, Math.sin(a) * rad); b.userData.d = i * 0.07;
+    g.add(b); berries.push(b);
+  }
+  const l1 = leaf(0.6); l1.position.set(-0.4, 0.55, -0.2); l1.rotation.set(-1.1, 0.2, 0.9); g.add(l1);
+  const l2 = leaf(0.5, C.green); l2.position.set(0.45, 0.55, -0.25); l2.rotation.set(-1.0, -0.3, -0.8); g.add(l2);
+  return (t, age, p) => {
+    berries.forEach((b, i) => {
+      const k = Math.min(Math.max((age - b.userData.d) / 0.6, 0), 1);
+      b.position.set(b.userData.to.x, b.userData.to.y + (1 - k) ** 2 * 2.4 + (k < 1 ? Math.abs(Math.sin(k * 6.3)) * 0.08 * (1 - k) : 0), b.userData.to.z);
+      b.visible = age > b.userData.d;
+    });
+    g.rotation.y = Math.sin(t * 0.3) * 0.4 + p.x * 0.4;
+  };
+}
+
+// ----- TRANSPORTE: caminhão baú na estrada, rodas girando -----
+function buildTruck(scene) {
+  const g = new THREE.Group(); scene.add(g);
+  const road = shadowy(new THREE.Mesh(new THREE.BoxGeometry(9, 0.2, 2.4), mat(0x132a14, { roughness: 0.85 }))); road.position.y = 0.1; g.add(road);
+  const dashes = [];
+  for (let i = 0; i < 9; i++) { const d = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.01, 0.07), mat(C.ink, { roughness: 0.6 })); d.position.set(-4 + i, 0.205, 0); g.add(d); dashes.push(d); }
+  const truck = new THREE.Group(); truck.position.y = 0.2; g.add(truck);
+  const side = canvasTex(1024, 400, (c, w, h) => {
+    c.fillStyle = '#338930'; c.fillRect(0, 0, w, h);
+    c.fillStyle = '#eb661b'; c.fillRect(0, h - 60, w, 60);
+    c.fillStyle = '#ffffff'; c.font = '800 130px Gabarito'; c.fillText('Lucelmar', 60, 190);
+    c.font = '700 44px Manrope'; c.fillStyle = 'rgba(255,255,255,.85)'; c.fillText('Transportes & Hortifrútis', 64, 262);
+  });
+  const boxM = mat(C.green, { roughness: 0.45 }), sideM = new THREE.MeshStandardMaterial({ map: side, roughness: 0.45 });
+  const cargo = shadowy(new THREE.Mesh(new THREE.BoxGeometry(3.0, 1.3, 1.3), [boxM, boxM, boxM, boxM, sideM, sideM]));
+  cargo.position.set(-0.55, 1.08, 0); truck.add(cargo);
+  const cab = shadowy(new THREE.Mesh(new THREE.BoxGeometry(1.05, 1.0, 1.25), mat(C.orange, { roughness: 0.35 })));
+  cab.position.set(1.55, 0.92, 0); truck.add(cab);
+  const glass = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.4, 1.05), mat(0x16352a, { roughness: 0.05, metalness: 0.4 })); glass.position.set(2.08, 1.15, 0); truck.add(glass);
+  const sideGlass = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.36, 1.27), mat(0x16352a, { roughness: 0.05, metalness: 0.4 })); sideGlass.position.set(1.7, 1.15, 0); truck.add(sideGlass);
+  const chassis = shadowy(new THREE.Mesh(new THREE.BoxGeometry(4.2, 0.16, 1.0), mat(0x0a140a))); chassis.position.set(0, 0.4, 0); truck.add(chassis);
+  const lamp = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.12, 0.22), mat(0xfff2c0, { emissive: 0xfff2c0, emissiveIntensity: 1 })); lamp.position.set(2.08, 0.6, 0.42); truck.add(lamp);
+  const wheels = [];
+  [[-1.4, 0.62], [-0.7, 0.62], [1.55, 0.62]].forEach(([x]) => [-1, 1].forEach((s) => {
+    const wgrp = new THREE.Group(); wgrp.position.set(x, 0.32, s * 0.58);
+    const tire = shadowy(new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, 0.24, 32), mat(0x0b0f0b, { roughness: 0.9 }))); tire.rotation.x = Math.PI / 2; wgrp.add(tire);
+    const hub = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.08, 0.26), mat(0xbfc8bb, { metalness: 0.6, roughness: 0.3 })); wgrp.add(hub);
+    truck.add(wgrp); wheels.push(wgrp);
+  }));
+  return (t, age, p) => {
+    const k = Math.min(age / 1.6, 1), e = 1 - (1 - k) ** 3;   // chega da esquerda e freia
+    truck.position.x = -7 * (1 - e);
+    const speed = 0.6 + (1 - e) * 4;
+    dashes.forEach((d, i) => { d.position.x = ((-4 + i - t * speed) % 9 + 9) % 9 - 4.5; });
+    wheels.forEach((w) => { w.rotation.z = -t * speed * 3.1; });
+    truck.position.y = 0.2 + Math.abs(Math.sin(t * 9)) * 0.012;
+    truck.rotation.z = (1 - e) * 0.02 - (k > 0.85 && k < 1 ? Math.sin((k - 0.85) / 0.15 * Math.PI) * 0.025 : 0);
+    g.rotation.y = -0.55 + Math.sin(t * 0.3) * 0.05 + p.x * 0.2;
+  };
+}
+
+const BUILD = { abacate: buildAbacate, abacaxi: buildAbacaxi, abobora: buildAbobora, acerola: buildAcerola, truck: buildTruck };
+
+const fontsOk = Promise.race([
+  Promise.all(['800 130px Gabarito', '700 44px Manrope'].map((f) => document.fonts.load(f))),
+  new Promise((r) => setTimeout(r, 2000)),
+]);
+fontsOk.then(() => {
+  if (window.THREE) {
+    try {
+      studio(document.getElementById('c-hero'), buildCrate, { cam: [0, 3.4, 11], look: [0, 1.05, 0], fov: 27 });
+      document.querySelectorAll('canvas[data-obj]').forEach((c) => {
+        const o = c.dataset.obj;
+        studio(c, BUILD[o], o === 'truck' ? { cam: [0, 2.6, 9.6], look: [0, 0.95, 0], fov: 30 } : { cam: [0, 1.9, 5.9], look: [0, 1.0, 0], fov: 28 });
+      });
+    } catch (e) { console.warn('3D indisponível', e); }
+  }
+  if (reduce || !window.gsap) { document.documentElement.classList.remove('js'); return; }
+  initMotion();
+});
+
+function initMotion() {
+  gsap.registerPlugin(ScrollTrigger, SplitText);
+  document.documentElement.classList.add('gs');
+  const E = 'expo.out';
+  const lenis = new Lenis({ lerp: 0.11, wheelMultiplier: 0.9 });
+  lenis.on('scroll', ScrollTrigger.update);
+  gsap.ticker.add((t) => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0);
+  document.querySelectorAll('a[href^="#"]').forEach((a) => a.addEventListener('click', (e) => {
+    const id = a.getAttribute('href'); const el = id === '#topo' ? 0 : document.querySelector(id);
+    if (el === null) return; e.preventDefault(); lenis.scrollTo(el, { offset: -10, duration: 1.4 });
+  }));
+
+  const h1 = new SplitText('#h1', { type: 'lines,words', mask: 'lines' });
+  gsap.set('.a-in', { autoAlpha: 1 });
+  gsap.timeline({ defaults: { ease: E } })
+    .from('.nav', { y: -30, autoAlpha: 0, duration: 0.9 }, 0)
+    .from('.hero-copy .pill', { y: 12, autoAlpha: 0, duration: 0.6, stagger: 0.06 }, 0.15)
+    .from(h1.lines, { yPercent: 105, duration: 1.2, stagger: 0.1 }, 0.25)
+    .from('.lead', { y: 20, autoAlpha: 0, duration: 0.9 }, 0.75)
+    .from('.ctas .btn', { y: 18, autoAlpha: 0, duration: 0.8, stagger: 0.08 }, 0.9)
+    .from('.fact', { y: 18, autoAlpha: 0, duration: 0.8, stagger: 0.07 }, 1.05);
+  ScrollTrigger.create({ trigger: '.hero', start: 'top top', end: 'bottom top', onUpdate: (s) => { scroll.hero = s.progress; } });
+
+  const marq = gsap.to('.strip-row', { xPercent: -50, duration: 30, ease: 'none', repeat: -1 });
+  ScrollTrigger.create({ trigger: '.strip', start: 'top bottom', end: 'bottom top', onUpdate: (s) => {
+    const v = s.getVelocity();
+    gsap.to(marq, { timeScale: (v < 0 ? -1 : 1) * (1 + Math.min(Math.abs(v) / 500, 4)), duration: 0.3, overwrite: true });
+  } });
+
+  document.querySelectorAll('.h2').forEach((h) => {
+    const sp = new SplitText(h, { type: 'lines', mask: 'lines' });
+    gsap.from(sp.lines, { yPercent: 105, duration: 1.1, ease: E, stagger: 0.1, scrollTrigger: { trigger: h, start: 'top 85%' } });
+  });
+  document.querySelectorAll('.rise').forEach((el) => gsap.from(el, { y: 30, autoAlpha: 0, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 88%' } }));
+  gsap.from('.item', { y: 70, autoAlpha: 0, duration: 1.1, ease: E, stagger: 0.1, scrollTrigger: { trigger: '.cat', start: 'top 80%' } });
+  gsap.from('.cargo li', { x: -40, autoAlpha: 0, duration: 0.9, ease: E, stagger: 0.07, scrollTrigger: { trigger: '.cargo', start: 'top 80%' } });
+  gsap.from('.post', { y: 60, autoAlpha: 0, duration: 1, ease: E, stagger: 0.1, scrollTrigger: { trigger: '.posts', start: 'top 82%' } });
+  gsap.from('.ccard', { y: 30, autoAlpha: 0, duration: 0.9, ease: E, stagger: 0.07, scrollTrigger: { trigger: '.cards', start: 'top 85%' } });
+
+  const frota = { v: 0 };
+  gsap.to(frota, { v: 70, duration: 1.6, ease: 'power3.out', scrollTrigger: { trigger: '.truck', start: 'top 80%' },
+    onUpdate: () => { document.getElementById('frota').textContent = Math.round(frota.v); } });
+
+  if (fine) document.querySelectorAll('.btn').forEach((b) => {
+    const xTo = gsap.quickTo(b, 'x', { duration: 0.5, ease: 'power3' }), yTo = gsap.quickTo(b, 'y', { duration: 0.5, ease: 'power3' });
+    b.addEventListener('mousemove', (e) => { const r = b.getBoundingClientRect(); xTo((e.clientX - r.left - r.width / 2) * 0.2); yTo((e.clientY - r.top - r.height / 2) * 0.3); });
+    b.addEventListener('mouseleave', () => { xTo(0); yTo(0); });
+  });
+  ScrollTrigger.refresh();
+}
+</script>
+</body>
+</html>

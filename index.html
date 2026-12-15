@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<script>document.documentElement.classList.add("js")</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lucelmar · Comércio de Hortifrúti e Transportes em Geral</title>
+<meta name="description" content="Lucelmar Transportes & Hortifrútis, Indaial/SC. Há mais de 20 anos no mercado, com hortifrúti de qualidade e frota de mais de 70 veículos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Lucelmar v2 "Colheita & Estrada": editorial, fotos reais do site da Lucelmar, movimento contido.
+   Paleta do cliente (medida no site): verde #338930 / #61a92d, laranja #eb661b. Base clara + verde profundo. */
+:root{
+  --paper:#f4f2ec; --paper-2:#ebe8df; --ink:#14261a; --ink-2:#3d5243; --mute:#6e7d70;
+  --green:#338930; --green-2:#61a92d; --deep:#0f2414; --deep-2:#16301b; --orange:#eb661b;
+  --line:rgba(20,38,26,.14); --line-d:rgba(244,242,236,.14);
+  --serif:"Fraunces",Georgia,serif; --ui:"Manrope",sans-serif;
+  --pad:clamp(20px,4.5vw,72px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{background:var(--paper);color:var(--ink);font-family:var(--ui);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{display:block;width:100%;height:100%;object-fit:cover}
+.js .a-in{visibility:hidden}
+.wrap{width:min(1320px,100%);margin:0 auto;padding:0 var(--pad)}
+.eyebrow{display:flex;align-items:center;gap:12px;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--green)}
+.eyebrow::before{content:"";width:28px;height:1px;background:currentColor}
+.h2{font-family:var(--serif);font-weight:300;font-size:clamp(36px,4.8vw,72px);line-height:1.02;letter-spacing:-.025em}
+.h2 em{font-style:italic;color:var(--green)}
+.btn{display:inline-flex;align-items:center;gap:14px;height:52px;padding:0 26px;border-radius:2px;font-weight:700;font-size:14px;letter-spacing:.02em;white-space:nowrap;transition:background .3s,color .3s,border-color .3s}
+.btn svg{width:16px;height:16px;transition:transform .3s}
+.btn:hover svg{transform:translateX(4px)}
+.btn-dark{background:var(--ink);color:var(--paper)}
+.btn-dark:hover{background:var(--green)}
+.btn-or{background:var(--orange);color:#fff}
+.btn-line{border:1px solid var(--line);}
+.btn-line:hover{border-color:var(--ink)}
+.ph{position:relative;overflow:hidden;background:var(--paper-2)}
+.tab{font-variant-numeric:tabular-nums}
+
+/* ---------- TOPO ---------- */
+header{position:relative;z-index:5}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:24px;height:92px;border-bottom:1px solid var(--line)}
+.logo b{display:block;font-family:var(--serif);font-weight:500;font-size:28px;letter-spacing:-.02em;line-height:1}
+.logo small{display:block;margin-top:4px;font-size:10.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--green)}
+.links{display:flex;align-items:center;gap:30px;font-size:14px;font-weight:600;color:var(--ink-2)}
+.links a:not(.btn):hover{color:var(--green)}
+.links .btn{height:42px;padding:0 18px}
+.hero{padding:clamp(48px,7vw,96px) 0 0}
+.hero-top{display:grid;grid-template-columns:1.35fr .65fr;gap:clamp(28px,5vw,80px);align-items:end}
+h1{font-family:var(--serif);font-weight:300;font-size:clamp(46px,7.2vw,118px);line-height:.96;letter-spacing:-.035em}
+h1 em{font-style:italic;color:var(--green)}
+.hero-side p{font-size:clamp(16px,1.25vw,19px);line-height:1.55;color:var(--ink-2)}
+.hero-side .ctas{margin-top:26px;display:flex;gap:10px;flex-wrap:wrap}
+.pano{margin-top:clamp(40px,5vw,72px);height:clamp(220px,23vw,400px);background:#0d0d0b}
+.pano img{object-position:50% 88%;transform-origin:50% 80%}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}
+.fact{padding:28px 24px 30px 0}
+.fact+.fact{padding-left:24px;border-left:1px solid var(--line)}
+.fact b{display:block;font-family:var(--serif);font-weight:300;font-size:clamp(34px,3.6vw,56px);letter-spacing:-.03em;line-height:1}
+.fact span{display:block;margin-top:10px;font-size:13px;font-weight:600;color:var(--mute)}
+
+/* ---------- EMPRESA ---------- */
+.sec{padding:clamp(80px,10vw,150px) 0}
+.story{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(32px,6vw,100px);align-items:start}
+.story .ph{aspect-ratio:4/5}
+.story .cap{margin-top:12px;font-size:12px;font-weight:600;color:var(--mute)}
+.story .h2{margin-top:22px}
+.story .txt p{margin-top:20px;font-size:17px;line-height:1.7;color:var(--ink-2);max-width:56ch}
+.story .txt .intro{font-family:var(--serif);font-size:clamp(21px,1.8vw,26px);line-height:1.4;color:var(--ink);font-weight:400}
+.mvv{margin-top:44px;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
+.mvv div{padding:24px 20px 0 0}
+.mvv div+div{padding-left:20px;border-left:1px solid var(--line)}
+.mvv h3{font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--green)}
+.mvv p{margin-top:10px;font-size:14.5px;line-height:1.6;color:var(--ink-2)}
+
+/* ---------- PRODUTOS ---------- */
+.prod-head{display:grid;grid-template-columns:1fr auto;gap:30px;align-items:end}
+.prod-head p{margin-top:18px;max-width:52ch;font-size:16px;line-height:1.65;color:var(--ink-2)}
+.grid{margin-top:clamp(40px,5vw,64px);display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,1.6vw,24px)}
+.card .ph{aspect-ratio:1/1;background:#fff}
+.card .ph img{transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.card:hover .ph img{transform:scale(1.05)}
+.card .meta{display:flex;justify-content:space-between;align-items:baseline;padding:14px 2px 0;border-top:1px solid var(--line);margin-top:14px}
+.card h3{font-family:var(--serif);font-weight:400;font-size:clamp(19px,1.6vw,23px);letter-spacing:-.01em}
+.card .n{font-size:12px;font-weight:700;color:var(--mute)}
+
+/* ---------- TRANSPORTE (escuro) ---------- */
+.dark{background:var(--deep);color:var(--paper)}
+.dark .eyebrow{color:var(--green-2)}
+.dark .h2 em{color:var(--orange)}
+.trans{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,100px);align-items:center}
+.trans .h2{margin-top:22px}
+.trans p{margin-top:20px;font-size:17px;line-height:1.7;color:rgba(244,242,236,.75);max-width:54ch}
+.trans .ph{aspect-ratio:16/11;background:var(--deep-2)}
+.claims{margin-top:30px;border-top:1px solid var(--line-d)}
+.claims div{padding:16px 0;border-bottom:1px solid var(--line-d);font-size:13px;font-weight:700;letter-spacing:.08em;display:flex;gap:14px;align-items:center}
+.claims div::before{content:"";width:6px;height:6px;background:var(--orange);flex:none}
+
+/* frota: trilho horizontal preso na rolagem */
+.fleet{padding:clamp(70px,8vw,120px) 0 clamp(80px,9vw,130px);overflow:hidden;background:var(--deep)}
+@media (min-width:1021px){.fleet{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:60px 0}}
+.fleet-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.fleet-head .big{font-family:var(--serif);font-weight:300;font-size:clamp(70px,10vw,170px);line-height:.85;letter-spacing:-.04em;color:var(--orange)}
+.fleet-head .big small{display:block;margin-top:14px;font-family:var(--ui);font-size:14px;font-weight:600;letter-spacing:0;color:rgba(244,242,236,.7)}
+.rail{margin-top:clamp(36px,4vw,56px);display:flex;gap:clamp(14px,1.6vw,22px);padding:0 var(--pad);width:max-content}
+.veh{width:clamp(260px,30vw,460px)}
+.veh .ph{aspect-ratio:4/3;background:var(--deep-2)}
+.veh .meta{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px;padding-top:12px;border-top:1px solid var(--line-d)}
+.veh h3{font-family:var(--serif);font-weight:400;font-size:24px}
+.veh span{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--green-2)}
+
+/* ---------- ÁREA DE ATUAÇÃO ---------- */
+.area{display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(32px,6vw,100px)}
+.area .h2{margin-top:22px}
+.area p{margin-top:22px;font-size:17px;line-height:1.7;color:var(--ink-2)}
+.cargo h3{font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.cargo ul{list-style:none;margin-top:18px;border-top:1px solid var(--line)}
+.cargo li{display:flex;justify-content:space-between;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--line);font-family:var(--serif);font-weight:300;font-size:clamp(26px,2.8vw,42px);letter-spacing:-.02em;transition:color .3s,padding .4s}
+.cargo li small{font-family:var(--ui);font-size:12px;font-weight:700;color:var(--mute)}
+.cargo li:hover{color:var(--green);padding-left:10px}
+.ask{margin-top:34px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.ask b{font-family:var(--serif);font-weight:400;font-size:26px}
+
+/* ---------- BLOG ---------- */
+.posts{margin-top:clamp(40px,5vw,64px);display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2vw,28px)}
+.post .ph{aspect-ratio:3/2}
+.post .ph img{transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.post:hover .ph img{transform:scale(1.05)}
+.post time{display:block;margin-top:18px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--green)}
+.post h3{margin-top:10px;font-family:var(--serif);font-weight:400;font-size:clamp(21px,1.8vw,26px);line-height:1.15;letter-spacing:-.01em}
+.post p{margin-top:10px;font-size:14.5px;line-height:1.6;color:var(--ink-2)}
+.post .more{display:inline-block;margin-top:14px;font-size:12px;font-weight:800;letter-spacing:.12em;border-bottom:1px solid currentColor;padding-bottom:2px}
+
+/* ---------- CONTATO ---------- */
+footer.dark{padding:clamp(80px,10vw,140px) 0 0}
+.contact{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(32px,6vw,100px);align-items:end}
+.contact .h2{font-size:clamp(52px,8vw,130px);margin-top:22px}
+.lines a,.lines div{display:flex;justify-content:space-between;gap:20px;padding:18px 0;border-bottom:1px solid var(--line-d);font-size:16px;font-weight:600}
+.lines small{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--green-2);flex:none;padding-top:3px}
+.lines a:hover span{color:var(--orange)}
+.lines span{text-align:right}
+.foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;margin-top:clamp(60px,7vw,100px);padding:28px 0;border-top:1px solid var(--line-d);font-size:13px;color:rgba(244,242,236,.6)}
+.foot nav{display:flex;flex-wrap:wrap;gap:22px}
+.foot nav a:hover{color:var(--paper)}
+
+/* ---------- TELAS MENORES ---------- */
+@media (max-width:1020px){
+  .links a:not(.btn){display:none}
+  .hero-top,.story,.trans,.area,.contact{grid-template-columns:1fr}
+  .story .ph{aspect-ratio:4/3}
+  .grid{grid-template-columns:repeat(3,1fr)}
+  .facts{grid-template-columns:1fr 1fr}
+  .fact:nth-child(3){padding-left:0;border-left:0}
+  .fact:nth-child(n+3){border-top:1px solid var(--line)}
+  .posts{grid-template-columns:1fr 1fr}
+  .posts .post:last-child{display:none}
+  .fleet .rail-wrap{overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+  .veh{scroll-snap-align:start}
+}
+@media (max-width:640px){
+  .nav{height:76px}
+  .prod-head{grid-template-columns:1fr}
+  .prod-head .btn{justify-self:start}
+  .links .btn{display:none}
+  .grid{grid-template-columns:1fr 1fr}
+  .mvv{grid-template-columns:1fr}
+  .mvv div+div{padding-left:0;border-left:0;border-top:1px solid var(--line);margin-top:20px}
+  .posts{grid-template-columns:1fr}
+  .posts .post:last-child{display:block}
+  .veh{width:78vw}
+  .cargo li small{display:none}
+  .lines a,.lines div{flex-direction:column;gap:4px}
+  .lines span{text-align:left}
+  .hero-side .ctas .btn{flex:1;justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="wrap a-in">
+  <div class="nav">
+    <a href="#topo" class="logo" aria-label="Lucelmar Transportes & Hortifrútis">
+      <!-- Troque pelo logo oficial (versão sem fundo) quando tiver o arquivo -->
+      <b>Lucelmar</b><small>Transportes &amp; Hortifrútis</small>
+    </a>
+    <nav class="links">
+      <a href="#empresa">Empresa</a>
+      <a href="#produtos">Produtos</a>
+      <a href="#transporte">Transporte</a>
+      <a href="#atuacao">Área de Atuação</a>
+      <a href="#blog">Blog</a>
+      <a href="#contato" class="btn btn-dark">Fale Conosco</a>
+    </nav>
+  </div>
+</header>
+
+<main id="topo">
+<!-- ===== TOPO ===== -->
+<section class="hero">
+  <div class="wrap hero-top">
+    <h1 id="h1">Comércio de <em>Hortifrúti</em> e Transportes em Geral</h1>
+    <div class="hero-side">
+      <p class="a-in">Uma alimentação de qualidade e rica em saúde para nosso consumidor sempre será nossa meta.</p>
+      <div class="ctas">
+        <a href="#produtos" class="btn btn-dark a-in">Nossos Produtos <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="#transporte" class="btn btn-line a-in">Nossos Serviços de Transportes</a>
+      </div>
+    </div>
+  </div>
+  <div class="ph pano" id="pano"><img src="https://www.lucelmar.com.br/wp-content/uploads/2021/12/banner-lucelmar.jpeg" alt="Frutas, legumes e verduras frescos"></div>
+  <div class="wrap">
+    <div class="facts">
+      <div class="fact"><b class="tab">+<span data-count="20">20</span></b><span>anos no mercado</span></div>
+      <div class="fact"><b class="tab">+<span data-count="70">70</span></b><span>veículos na frota</span></div>
+      <div class="fact"><b>Brasil</b><span>Atuação em todo território nacional</span></div>
+      <div class="fact"><b>Indaial</b><span>Santa Catarina</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== EMPRESA ===== -->
+<section class="sec" id="empresa">
+  <div class="wrap story">
+    <figure>
+      <div class="ph reveal"><img src="https://www.lucelmar.com.br/wp-content/uploads/2021/10/Fachada-Lucelmar.jpg" alt="Fachada da Lucelmar em Indaial"></div>
+      <figcaption class="cap">Rua Melvin Jones, 3630 · Carijós · Indaial, SC</figcaption>
+    </figure>
+    <div class="txt">
+      <div class="eyebrow">Nossa história</div>
+      <h2 class="h2">Fruto do sonho de levar <em>alimentos de qualidade</em> a cada casa.</h2>
+      <p class="rise intro">A Lucelmar Transportes e Hortifrutis, é fruto do sonho de levar para a casa de cada pessoa, alimentos de qualidade e ricos em saúde.</p>
+      <p class="rise">Há mais de 20 anos no mercado, a Lucelmar é especialista não somente em hortifrutis, mas também em entregas, transportes urgentes e fretes de mercadorias em geral.</p>
+      <div class="mvv rise">
+        <div><h3>Missão</h3><p>Oferecer uma alimentação de qualidade, rica em saúde para o consumidor, proporcionando sempre seu bem estar.</p></div>
+        <div><h3>Visão</h3><p>Ser referência em qualidade no transporte de cargas em geral, importação e exportação, bem como, a distribuição de todo o mix de produtos hortifrutis.</p></div>
+        <div><h3>Valores</h3><p>Ética, transparência, honestidade e muita empatia.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PRODUTOS ===== -->
+<section class="sec" id="produtos" style="padding-top:0">
+  <div class="wrap">
+    <div class="prod-head">
+      <div>
+        <div class="eyebrow">Hortifrúti</div>
+        <h2 class="h2" style="margin-top:22px">Nossos <em>Produtos</em></h2>
+        <p class="rise">Uma alimentação de qualidade e rica em saúde para nosso consumidor sempre será nossa meta.</p>
+      </div>
+      <a href="https://www.lucelmar.com.br/produtos/" target="_blank" rel="noopener" class="btn btn-line">Ver todos os produtos <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<!-- ===== TRANSPORTE ===== -->
+<section class="dark" id="transporte">
+  <div class="sec" style="padding-bottom:0">
+    <div class="wrap trans">
+      <div>
+        <div class="eyebrow">Inovando sempre para melhor lhe atender!</div>
+        <h2 class="h2">Transporte de <em>Cargas em Geral</em></h2>
+        <p class="rise">Contando com uma frota atualizada com mais de 70 veículos, e sendo especialista no transporte, não só no segmento de hortifrútis, mas, também de cargas em geral, a Lucelmar facilita seu transporte com máxima segurança, economia e rapidez, através de nossos serviços prestados.</p>
+        <div class="claims rise">
+          <div>SURPREENDA-SE COM O MELHOR TRANSPORTE PARA VOCÊ E SUA EMPRESA!</div>
+          <div>TRANSPORTE COM AGILIDADE, QUALIDADE E SEGURANÇA!</div>
+        </div>
+      </div>
+      <div class="ph reveal"><img src="https://www.lucelmar.com.br/wp-content/uploads/2021/09/Truck-2.jpg" alt="Caminhão da frota Lucelmar carregado"></div>
+    </div>
+  </div>
+  <div class="fleet" id="fleet">
+    <div class="wrap fleet-head">
+      <div>
+        <div class="eyebrow">Frota</div>
+        <h2 class="h2" style="margin-top:22px">Pequeno, médio<br>e <em>grande porte</em></h2>
+      </div>
+      <div class="big tab">+<span data-count="70">70</span><small>veículos para cargas de pequeno, médio e grande porte</small></div>
+    </div>
+    <div class="rail-wrap"><div class="rail" id="rail"></div></div>
+  </div>
+</section>
+
+<!-- ===== ÁREA DE ATUAÇÃO ===== -->
+<section class="sec" id="atuacao">
+  <div class="wrap area">
+    <div>
+      <div class="eyebrow">Conheça</div>
+      <h2 class="h2">Área de <em>Atuação</em></h2>
+      <p class="rise">Atuamos em todo território nacional, prestando serviços de qualidade e eficácia, atendendo com profissionalismo e excelência nossos Clientes, sendo com transportes urgentes, fretes de mercadorias em geral, e, além disso, possuímos uma frota inovadora com mais de 70 veículos para o transporte de cargas de pequeno, médio e grande porte.</p>
+    </div>
+    <div class="cargo">
+      <h3>Produtos que transportamos</h3>
+      <ul>
+        <li>Hortifrútis<small>01</small></li>
+        <li>Mercadorias em Geral<small>02</small></li>
+        <li>Cargas a Granel<small>03</small></li>
+        <li>Cargas Líquidas<small>04</small></li>
+        <li>Cargas Secas<small>05</small></li>
+      </ul>
+      <div class="ask rise"><b>Ainda ficou na dúvida?</b><a href="https://wa.me/5547999659972" target="_blank" rel="noopener" class="btn btn-or">Fale Conosco <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== BLOG ===== -->
+<section class="sec" id="blog" style="padding-top:0">
+  <div class="wrap">
+    <div class="eyebrow">Blog</div>
+    <h2 class="h2" style="margin-top:22px">Últimas <em>Novidades</em></h2>
+    <div class="posts">
+      <a class="post" href="https://www.lucelmar.com.br/blog/" target="_blank" rel="noopener">
+        <div class="ph"><img src="https://www.lucelmar.com.br/wp-content/uploads/2022/09/imagem_2022-09-19_085442234-768x512.png" alt="" loading="lazy"></div>
+        <time>19 de setembro de 2022</time><h3>Qual a relação da memória e a alimentação?</h3>
+        <p>O nosso cérebro é uma das partes mais complexas do nosso corpo, o funcionamento dessa…</p><span class="more">LEIA MAIS</span></a>
+      <a class="post" href="https://www.lucelmar.com.br/blog/" target="_blank" rel="noopener">
+        <div class="ph"><img src="https://www.lucelmar.com.br/wp-content/uploads/2022/09/imagem_2022-09-19_085136845-768x510.png" alt="" loading="lazy"></div>
+        <time>19 de setembro de 2022</time><h3>Por que é tão importante se manter hidratado?</h3>
+        <p>O nosso corpo é composto por aproximadamente 70% de água. Já nosso cérebro possui em…</p><span class="more">LEIA MAIS</span></a>
+      <a class="post" href="https://www.lucelmar.com.br/blog/" target="_blank" rel="noopener">
+        <div class="ph"><img src="https://www.lucelmar.com.br/wp-content/uploads/2022/09/bela-jovem-comendo-cereais-e-frutas-em-casa_1301-7742-768x512.jpg" alt="" loading="lazy"></div>
+        <time>19 de setembro de 2022</time><h3>O que o humor tem a ver com a alimentação?</h3>
+        <p>Você sabia que consumir alimentos ricos em alguns tipos de vitaminas e aminoácidos, ajudam nosso…</p><span class="more">LEIA MAIS</span></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ===== CONTATO ===== -->
+<footer class="dark" id="contato">
+  <div class="wrap contact">
+    <div>
+      <div class="eyebrow">Nossos Contatos</div>
+      <h2 class="h2">Vamos <em>conversar?</em></h2>
+    </div>
+    <div class="lines">
+      <a href="https://wa.me/5547999659972" target="_blank" rel="noopener"><small>WhatsApp</small><span>(47) 99965-9972</span></a>
+      <a href="tel:+554733342187"><small>Telefone</small><span>(47) 3334-2187</span></a>
+      <a href="mailto:contato@lucelmar.com.br"><small>E-mail</small><span>contato@lucelmar.com.br</span></a>
+      <div><small>Endereço</small><span>Rua Melvin Jones, 3630 - Carijós - Indaial - SC, CEP: 89084-180.</span></div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="foot">
+      <span>Lucelmar · Comércio de Hortifrúti e Transportes em Geral</span>
+      <nav><a href="#empresa">Empresa</a><a href="#produtos">Produtos</a><a href="#atuacao">Área de Atuação</a><a href="https://www.lucelmar.com.br/frota/">Frota</a><a href="#blog">Blog</a><a href="https://www.lucelmar.com.br/trabalhe-conosco/">Trabalhe conosco</a></nav>
+    </div>
+  </div>
+</footer>
+
+<script src="lib/gsap.min.js"></script>
+<script src="lib/ScrollTrigger.min.js"></script>
+<script src="lib/SplitText.min.js"></script>
+<script src="lib/lenis.min.js"></script>
+<script>
+// Fotos reais, do próprio site da Lucelmar (carregadas de lucelmar.com.br)
+const UP = 'https://www.lucelmar.com.br/wp-content/uploads/';
+const PRODUTOS = [
+  ['Abacate', '2021/11/ABACATE.jpg'], ['Abacaxi Ananas', '2021/11/Abacaxi-Ananas.jpg'],
+  ['Abacaxi Pérola', '2021/11/Abacaxi-Perola.jpg'], ['Abóbora Cabotiá', '2021/11/Abobora-Cabotia.jpeg'],
+  ['Abóbora Menina', '2021/11/Abobora-Menina.jpg'], ['Abóbora Moranga', '2021/11/Abobora-Moranga.jpg'],
+  ['Acelga', '2021/11/acelga.png'], ['Açafrão', '2021/11/Acafrao.jpg'],
+];
+const FROTA = [
+  ['Caminhonete', 'Pequeno porte', '2021/10/Caminhonete-1-1.jpg'],
+  ['Bitruck', 'Médio porte', '2021/12/Bitruck-aberto-1.jpg'],
+  ['Bitruck', 'Médio porte', '2021/09/Bitruck-aberto-2.jpg'],
+  ['Truck', 'Médio porte', '2021/09/Truck-1.jpg'],
+  ['Carreta', 'Grande porte', '2021/09/Carreta-768x576.jpg'],
+  ['Carreta', 'Grande porte', '2021/09/Carreta-aberta-2.jpg'],
+  ['Carreta', 'Grande porte', '2021/09/Carreta-2-1-768x576.jpg'],
+];
+document.getElementById('grid').innerHTML = PRODUTOS.map(([n, f], i) => `
+  <a class="card" href="https://www.lucelmar.com.br/produtos/" target="_blank" rel="noopener">
+    <div class="ph"><img src="${UP + f}" alt="${n}" loading="lazy"></div>
+    <div class="meta"><h3>${n}</h3><span class="n">${String(i + 1).padStart(2, '0')}</span></div>
+  </a>`).join('');
+document.getElementById('rail').innerHTML = FROTA.map(([n, p, f]) => `
+  <article class="veh"><div class="ph"><img src="${UP + f}" alt="${n}, ${p.toLowerCase()}"></div>
+  <div class="meta"><h3>${n}</h3><span>${p}</span></div></article>`).join('');
+
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fontsOk = Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1500))]);
+fontsOk.then(() => {
+  if (reduce || !window.gsap) { document.documentElement.classList.remove('js'); return; }
+  initMotion();
+});
+
+// Movimento contido: nada quica, nada pisca. Revelar, deslizar, contar.
+function initMotion() {
+  gsap.registerPlugin(ScrollTrigger, SplitText);
+  const E = 'expo.out';
+  const lenis = new Lenis({ lerp: 0.1, wheelMultiplier: 0.9 });
+  lenis.on('scroll', ScrollTrigger.update);
+  gsap.ticker.add((t) => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0);
+  document.querySelectorAll('a[href^="#"]').forEach((a) => a.addEventListener('click', (e) => {
+    const id = a.getAttribute('href'); const el = id === '#topo' ? 0 : document.querySelector(id);
+    if (el === null) return; e.preventDefault(); lenis.scrollTo(el, { duration: 1.5 });
+  }));
+
+  // entrada: título linha a linha, panorama abre das laterais
+  const h1 = new SplitText('#h1', { type: 'lines', mask: 'lines' });
+  gsap.set('.a-in', { autoAlpha: 1 });
+  gsap.timeline({ defaults: { ease: E } })
+    .from('header', { autoAlpha: 0, duration: 1 }, 0)
+    .from(h1.lines, { yPercent: 105, duration: 1.4, stagger: 0.12 }, 0.1)
+    .from('.hero-side p', { y: 24, autoAlpha: 0, duration: 1.1 }, 0.55)
+    .from('.hero-side .btn', { y: 20, autoAlpha: 0, duration: 1, stagger: 0.08 }, 0.7)
+    .fromTo('#pano', { clipPath: 'inset(0 8% 0 8%)' }, { clipPath: 'inset(0 0% 0 0%)', duration: 1.8, ease: 'expo.inOut' }, 0.3)
+    .from('#pano img', { scale: 1.18, duration: 2.2, ease: E }, 0.3)
+    .from('.fact', { y: 20, autoAlpha: 0, duration: 1, stagger: 0.08 }, 1.0);
+  gsap.to('#pano img', { yPercent: 12, ease: 'none', scrollTrigger: { trigger: '#pano', start: 'top 30%', end: 'bottom top', scrub: true } });
+
+  // números contam quando aparecem
+  document.querySelectorAll('[data-count]').forEach((el) => {
+    const o = { v: 0 }, end = +el.dataset.count;
+    gsap.to(o, { v: end, duration: 1.8, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 92%' }, onUpdate: () => { el.textContent = Math.round(o.v); } });
+  });
+
+  // títulos linha a linha; textos sobem de leve
+  document.querySelectorAll('.h2').forEach((h) => {
+    const sp = new SplitText(h, { type: 'lines', mask: 'lines' });
+    gsap.from(sp.lines, { yPercent: 105, duration: 1.3, ease: E, stagger: 0.1, scrollTrigger: { trigger: h, start: 'top 86%' } });
+  });
+  document.querySelectorAll('.rise').forEach((el) => gsap.from(el, { y: 26, autoAlpha: 0, duration: 1.1, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 90%' } }));
+
+  // fotos grandes: abrem de baixo para cima e a imagem assenta
+  document.querySelectorAll('.reveal').forEach((ph) => {
+    gsap.timeline({ scrollTrigger: { trigger: ph, start: 'top 85%' } })
+      .fromTo(ph, { clipPath: 'inset(100% 0 0 0)' }, { clipPath: 'inset(0% 0 0 0)', duration: 1.4, ease: 'expo.inOut' })
+      .from(ph.querySelector('img'), { scale: 1.25, duration: 1.8, ease: E }, 0);
+    gsap.to(ph.querySelector('img'), { yPercent: 6, ease: 'none', scrollTrigger: { trigger: ph, start: 'top bottom', end: 'bottom top', scrub: true } });
+  });
+
+  // produtos e posts em cascata
+  gsap.from('.card', { y: 40, autoAlpha: 0, duration: 1.1, ease: E, stagger: 0.06, scrollTrigger: { trigger: '#grid', start: 'top 85%' } });
+  gsap.from('.post', { y: 40, autoAlpha: 0, duration: 1.1, ease: E, stagger: 0.1, scrollTrigger: { trigger: '.posts', start: 'top 85%' } });
+  gsap.from('.cargo li', { y: 20, autoAlpha: 0, duration: 1, ease: E, stagger: 0.06, scrollTrigger: { trigger: '.cargo', start: 'top 82%' } });
+  gsap.from('.lines > *', { y: 20, autoAlpha: 0, duration: 1, ease: E, stagger: 0.06, scrollTrigger: { trigger: '.lines', start: 'top 88%' } });
+
+  // frota: no computador, a rolagem vertical empurra o trilho para o lado
+  ScrollTrigger.matchMedia({
+    '(min-width: 1021px)': () => {
+      const rail = document.getElementById('rail');
+      const dist = () => Math.max(0, rail.scrollWidth - innerWidth);
+      gsap.to(rail, { x: () => -dist(), ease: 'none',
+        scrollTrigger: { trigger: '#fleet', start: 'top top', end: () => '+=' + dist(), pin: true, scrub: 0.6, invalidateOnRefresh: true } });
+    },
+  });
+  addEventListener('load', () => ScrollTrigger.refresh());
+  document.fonts.ready.then(() => ScrollTrigger.refresh());
+  let rt; new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(() => ScrollTrigger.refresh(), 200); }).observe(document.querySelector('main'));
+  ScrollTrigger.refresh();
+}
+</script>
+</body>
+</html>
